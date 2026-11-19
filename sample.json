@@ -1,0 +1,7 @@
+{
+  "retries": 4,
+  "initialMs": 100,
+  "factor": 2,
+  "capMs": 500,
+  "attemptMs": 50
+}

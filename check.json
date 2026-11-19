@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "app.mjs"
+  ],
+  "expected": {
+    "delaysMs": [
+      100,
+      200,
+      400,
+      500
+    ],
+    "totalDelayMs": 1200,
+    "worstCaseMs": 1450
+  }
+}
