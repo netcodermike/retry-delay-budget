@@ -7,12 +7,18 @@ function analyze({retries,initialMs,factor,capMs,attemptMs}) {
  const totalDelayMs=delaysMs.reduce((a,b)=>a+b,0)
  const worstCaseMs=totalDelayMs+(retries+1)*attemptMs
  if(!Number.isFinite(worstCaseMs))throw Error('Budget exceeds numeric range')
- return {delaysMs,totalDelayMs,worstCaseMs,attempts:retries+1}
+ const attemptStartsMs = [0]
+ let waiting = 0
+ delaysMs.forEach((delay, i) => {
+   waiting += delay
+   attemptStartsMs.push(waiting + (i + 1) * attemptMs)
+ })
+ return {attemptStartsMs,delaysMs,totalDelayMs,worstCaseMs,attempts:retries+1}
 }
 
 try {
   if (process.argv.length !== 3) throw new Error('Usage: node app.mjs input.json')
-  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8')))))
+  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, '')))))
 } catch (error) {
   console.error(error.message)
   process.exitCode = 2
